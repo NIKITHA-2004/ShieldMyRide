@@ -1,0 +1,6 @@
+@ShieldMyRide.Tests_HostAddress = http://localhost:5223
+
+GET {{ShieldMyRide.Tests_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

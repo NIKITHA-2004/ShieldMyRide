@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShieldMyRide.Tests", "ShieldMyRide.Tests.csproj", "{1818B3F5-A873-C1D4-EA7E-36D439A5B785}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1818B3F5-A873-C1D4-EA7E-36D439A5B785}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1818B3F5-A873-C1D4-EA7E-36D439A5B785}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1818B3F5-A873-C1D4-EA7E-36D439A5B785}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1818B3F5-A873-C1D4-EA7E-36D439A5B785}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2F42BAA7-2F4D-4D44-B90B-C1FE9EB2D4A2}
+	EndGlobalSection
+EndGlobal
