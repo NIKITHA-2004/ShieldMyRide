@@ -13,7 +13,7 @@ namespace ShieldMyRide.Models
         public int ProposalId { get; set; }
         [Required]
         public int ClaimId { get; set; }
-        [Required,MaxLength(500)]
+        [Required, MaxLength(500)]
         public string? Remarks { get; set; }
         [Required]
         public DateTime AssignedDate { get; set; }
@@ -23,7 +23,7 @@ namespace ShieldMyRide.Models
 
         // Navigation
         [JsonIgnore]
-        public User ? Officer { get; set; }
+        public User? Officer { get; set; }
         [JsonIgnore]
         public Proposal? Proposal { get; set; }
         [JsonIgnore]

@@ -8,6 +8,7 @@ namespace ShieldMyRide.Repositary.Interfaces
         Task<IEnumerable<OfficerAssignment>> GetAllAsync();
         Task<IEnumerable<OfficerAssignment>> GetByOfficerIdAsync(int officerId);
         Task<IEnumerable<OfficerAssignment>> GetByClaimIdAsync(int claimId);
+        Task<OfficerAssignment> GetByProposalIdAsync(int proposalId);
         Task AddAsync(OfficerAssignment assignment);
         Task UpdateAsync(OfficerAssignment assignment);
         Task DeleteAsync(int id);

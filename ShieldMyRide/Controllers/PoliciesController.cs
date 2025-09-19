@@ -24,7 +24,7 @@ namespace ShieldMyRide.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Officer,User,Admin")]
+        //[Authorize(Roles = "Officer,User,Admin")]
         public async Task<IActionResult> GetAllPolicies()
         {
             var policies = await _policyRepository.GetAllAsync();

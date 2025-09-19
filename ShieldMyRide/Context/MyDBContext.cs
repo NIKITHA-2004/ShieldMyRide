@@ -91,6 +91,11 @@ namespace ShieldMyRide.Context
                 .WithOne(d => d.Policy)
                 .HasForeignKey(d => d.PolicyId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Proposal>()
+              .Property(p => p.ProposalStatus)
+              .HasConversion<string>();
+
         }
     }
 }

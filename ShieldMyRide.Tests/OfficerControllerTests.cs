@@ -7,7 +7,7 @@ using NUnit.Framework;
 using ShieldMyRide.Authentication;
 using ShieldMyRide.Controllers;
 using ShieldMyRide.Controllers.AuthControllers;
-using ShieldMyRide.DTOs.UserDTO;
+using ShieldMyRide.DTOs.UsersDTO;
 
 namespace ShieldMyRide.Tests
 {

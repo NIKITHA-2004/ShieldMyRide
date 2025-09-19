@@ -4,6 +4,15 @@ using ShieldMyRide.Authentication;
 
 namespace ShieldMyRide.Models
 {
+    public enum ClaimStatus
+    {
+        Pending,    // when user submits the claim
+        UnderReview,// officer/admin is reviewing
+        Approved,   // claim approved
+        Rejected,   // claim rejected
+        Settled     // claim amount disbursed
+    }
+
     public class InsuranceClaim
     {
         [Key]
@@ -14,12 +23,12 @@ namespace ShieldMyRide.Models
         public int UserId { get; set; }
         [Required, DataType(DataType.Date)]
         public DateTime ClaimDate { get; set; }
-        [Required,StringLength(500)]
+        [Required, StringLength(500)]
         public string? ClaimDescription { get; set; }
         [Required, Range(1, double.MaxValue)]
         public decimal ClaimAmount { get; set; }
         [Required, StringLength(50)]
-        public string? ClaimStatus { get; set; }
+        public ClaimStatus ClaimStatus { get; set; }
         [Range(0, double.MaxValue)]
 
         public decimal SettlementAmount { get; set; }

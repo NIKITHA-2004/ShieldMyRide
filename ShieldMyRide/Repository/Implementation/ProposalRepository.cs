@@ -8,9 +8,11 @@ namespace ShieldMyRide.Repositary.Implementation
     public class ProposalRepository : IProposalRepository
     {
         private readonly MyDBContext _context;
-
+        //private readonly IProposalRepository _proposalRepository;
         public ProposalRepository(MyDBContext context)
+
         {
+            //_proposalRepository = proposalRepository;
             _context = context;
         }
 
@@ -47,6 +49,7 @@ namespace ShieldMyRide.Repositary.Implementation
                 .Include(p => p.Policy)
                 .ToListAsync();
         }
+
 
         public async Task AddAsync(Proposal proposal)
         {

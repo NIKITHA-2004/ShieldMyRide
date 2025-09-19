@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using ShieldMyRide.Authentication;
-using ShieldMyRide.DTOs.UserDTO;
+using ShieldMyRide.DTOs.UsersDTO;
 
 namespace ShieldMyRide.Controllers.AuthControllers
 {
@@ -55,7 +55,7 @@ namespace ShieldMyRide.Controllers.AuthControllers
 
         //  Get Admin by Id
         [HttpGet("admin/{id}")]
-        public async Task<ActionResult<AdminDTO>> GetAdmin(string id)
+        public async Task<ActionResult<AdminDTO>>GetAdmin(string id)
         {
             try
             {

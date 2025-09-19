@@ -17,7 +17,7 @@ namespace ShieldMyRide.Models
         [Required, Range(1, double.MaxValue)]
         public decimal PremiumAmount { get; set; }
 
-        [Required,StringLength(500)]
+        [Required, StringLength(500)]
         public string CoverageDetails { get; set; }
 
         [Required]

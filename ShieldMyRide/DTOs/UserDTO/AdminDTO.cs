@@ -1,4 +1,4 @@
-﻿namespace ShieldMyRide.DTOs.UserDTO
+﻿namespace ShieldMyRide.DTOs.UsersDTO
 {
     public class AdminDTO
     {

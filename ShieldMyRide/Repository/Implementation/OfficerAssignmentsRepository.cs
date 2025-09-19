@@ -13,7 +13,11 @@ namespace ShieldMyRide.Repositary.Implementation
         {
             _context = context;
         }
-
+        public async Task<OfficerAssignment> GetByProposalIdAsync(int proposalId)
+        {
+            return await _context.OfficerAssignments
+                .FirstOrDefaultAsync(oa => oa.ProposalId == proposalId);
+        }
         public async Task<OfficerAssignment> GetByIdAsync(int id)
         {
             return await _context.OfficerAssignments

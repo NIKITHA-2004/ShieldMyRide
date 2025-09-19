@@ -6,26 +6,26 @@ namespace ShieldMyRide.Models
     public class Policy
     {
         [Key]
-            public int PolicyId { get; set; }
-            [Required, StringLength(100)]
-            public string? PolicyName { get; set; }
-            [StringLength(500)]
-            public string? Description { get; set; }
-            [Required, StringLength(50)]
-            public string? CoverageType { get; set; }
-            [Required, Range(100, double.MaxValue)]
-            public decimal BasePremium { get; set; }
+        public int PolicyId { get; set; }
+        [Required, StringLength(100)]
+        public string? PolicyName { get; set; }
+        [StringLength(500)]
+        public string? Description { get; set; }
+        [Required, StringLength(50)]
+        public string? CoverageType { get; set; }
+        [Required, Range(100, double.MaxValue)]
+        public decimal BasePremium { get; set; }
 
-            [Required, Range(1, int.MaxValue)]
-            public int DurationMonths { get; set; }
+        [Required, Range(1, int.MaxValue)]
+        public int DurationMonths { get; set; }
 
-            [Required, Range(1000, double.MaxValue)]
-            public decimal CoverageAmount { get; set; }
+        [Required, Range(1000, double.MaxValue)]
+        public decimal CoverageAmount { get; set; }
 
-            public DateTime CreatedAt { get; set; }
-            public int CreatedBy { get; set; }
-            public DateTime ModifiedAt { get; set; }
-            public int? ModifiedBy { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public int CreatedBy { get; set; }
+        public DateTime ModifiedAt { get; set; }
+        public int? ModifiedBy { get; set; }
 
         // Navigation
         [JsonIgnore]

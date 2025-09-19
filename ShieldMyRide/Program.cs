@@ -1,3 +1,4 @@
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -5,10 +6,10 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using ShieldMyRide.Authentication;
 using ShieldMyRide.Context;
+using ShieldMyRide.Mappings;
 using ShieldMyRide.Repositary.Implementation;
 using ShieldMyRide.Repositary.Interfaces;
-using AutoMapper;
-using ShieldMyRide.Mappings;
+using ShieldMyRide.Services;
 
 
 
@@ -24,7 +25,13 @@ namespace ShieldMyRide
             // Add services to the container.
             builder.Services.AddDbContext<MyDBContext>(options =>
                             options.UseSqlServer(builder.Configuration.GetConnectionString("myconnection")));
-            builder.Services.AddControllers();
+            //builder.Services.AddControllers();
+            builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IOfficerAssignmentRepository, OfficerAssignmentsRepository>();
             builder.Services.AddScoped<IPolicyRepository, PolicyRepository>();
@@ -33,6 +40,11 @@ namespace ShieldMyRide
             builder.Services.AddScoped<IQuoteRepository, QuoteRepository>();
             builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
             builder.Services.AddScoped<IProposalRepository, ProposalRepository>();
+            builder.Services.AddScoped<IPremiumCalculator, PremiumCalculator>();
+            builder.Services.AddScoped<IPaymentService, PaymentService>();
+            //for controllers
+
+
 
             // For Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
@@ -67,34 +79,29 @@ namespace ShieldMyRide
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "ShieldMyRide API", Version = "v1" });
-
-                // Prevents schema ID conflicts and self-referencing loop issues
-                c.CustomSchemaIds(type => type.FullName);
-
-                // JWT Auth in Swagger
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Auth_Demo1", Version = "v1" });
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     In = ParameterLocation.Header,
-                    Description = "Enter JWT token with Bearer prefix (Example: 'Bearer eyJhbGci...')",
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.ApiKey,
-                    Scheme = "Bearer"
+                    Description = "Please enter token",
+                    Type = SecuritySchemeType.Http,
+                    BearerFormat = "Jwt",
+                    Scheme = "bearer"
                 });
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
                 {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type=ReferenceType.SecurityScheme,
+                                Id="Bearer"
+                            }
+                        },
+                        new string[]{}
+                    }
+                });
             });
 
             var app = builder.Build();
@@ -102,16 +109,10 @@ namespace ShieldMyRide
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
+                app.UseDeveloperExceptionPage();
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
-            //app.UseSwagger();
-            //app.UseSwaggerUI(c =>
-            //{
-            //    c.SwaggerEndpoint("/swagger/v1/swagger.json", "ShieldMyRide API v1");
-            //    c.RoutePrefix = string.Empty; // makes swagger available at root URL (/)
-            //});
 
             app.UseHttpsRedirection();
             app.UseAuthentication();
@@ -126,3 +127,6 @@ namespace ShieldMyRide
         }
     }
 }
+
+
+

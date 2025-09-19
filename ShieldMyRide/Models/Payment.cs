@@ -12,11 +12,14 @@ namespace ShieldMyRide.Models
         public int UserID { get; set; }
         [Required]
         public int ProposalID { get; set; }
-        [Required,Range(1,double.MaxValue)]
+        [Required]
+        [StringLength(100)]
+        public string TransactionId { get; set; } = Guid.NewGuid().ToString();
+        [Required, Range(1, double.MaxValue)]
         public decimal AmountPaid { get; set; }
         [Required, DataType(DataType.Date)]
         public DateTime PaymentDate { get; set; }
-        [Required,StringLength(50)]
+        [Required, StringLength(50)]
         public string? PaymentStatus { get; set; }
 
         // Navigation

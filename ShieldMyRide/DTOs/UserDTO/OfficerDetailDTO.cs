@@ -1,11 +1,11 @@
-﻿namespace ShieldMyRide.DTOs.UserDTO
+﻿namespace ShieldMyRide.DTOs.UsersDTO
 {
     public class OfficerDetailDTO
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string UserName { get; set; }
         public string Email { get; set; }
-        public string AadhaarMasked { get; set; }
-        public string PanMasked { get; set; }
+        public string Aadhaar { get; set; }
+        public string PanNumber { get; set; }
     }
 }

@@ -247,10 +247,9 @@ namespace ShieldMyRide.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<string>("ClaimStatus")
-                        .IsRequired()
+                    b.Property<int>("ClaimStatus")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("int");
 
                     b.Property<int>("ProposalId")
                         .HasColumnType("int");
@@ -335,6 +334,11 @@ namespace ShieldMyRide.Migrations
 
                     b.Property<int?>("QuoteId")
                         .HasColumnType("int");
+
+                    b.Property<string>("TransactionId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("UserID")
                         .HasColumnType("int");
@@ -451,8 +455,9 @@ namespace ShieldMyRide.Migrations
                     b.Property<decimal>("Premium")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("ProposalStatus")
-                        .HasColumnType("int");
+                    b.Property<string>("ProposalStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("QuoteId")
                         .HasColumnType("int");

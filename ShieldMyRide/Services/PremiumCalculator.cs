@@ -4,37 +4,31 @@ namespace ShieldMyRide.Services
 {
     public interface IPremiumCalculator
     {
-        decimal Calculate(string vehicleType, int userAge, string coverageType, string addons, out string breakdown);
+        decimal Calculate(string vehicleType, int vehicleAge, decimal vehicleValue, out string breakdown);
     }
 
     public class PremiumCalculator : IPremiumCalculator
     {
-        public decimal Calculate(string vehicleType, int userAge, string coverageType, string addons, out string breakdown)
+        public decimal Calculate(string vehicleType, int vehicleAge, decimal vehicleValue, out string breakdown)
         {
-            decimal basePremium = 5000m; // base amount
+            // base = 2% of vehicle value
+            decimal basePremium = vehicleValue * 0.02m;
+
+            // Vehicle risk factor
             decimal vehicleFactor = vehicleType.ToLower() switch
             {
                 "car" => 1.2m,
                 "bike" => 0.8m,
+                "truck" => 1.5m,
                 _ => 1.0m
             };
 
-            decimal ageFactor = userAge < 25 ? 1.5m : 1.0m;
-            decimal coverageFactor = coverageType.ToLower() == "comprehensive" ? 2.0m : 1.0m;
+            // Age factor: older vehicles may cost more
+            decimal ageFactor = vehicleAge > 10 ? 1.3m : 1.0m;
 
-            decimal addonsCost = 0m;
-            if (!string.IsNullOrEmpty(addons))
-            {
-                foreach (var addon in addons.Split(','))
-                {
-                    if (addon.Trim().ToLower() == "roadside") addonsCost += 500;
-                    if (addon.Trim().ToLower() == "zero-depreciation") addonsCost += 1500;
-                }
-            }
+            decimal premium = basePremium * vehicleFactor * ageFactor;
 
-            decimal premium = basePremium * vehicleFactor * ageFactor * coverageFactor + addonsCost;
-
-            breakdown = $"Base: {basePremium}, VehicleFactor: {vehicleFactor}, AgeFactor: {ageFactor}, CoverageFactor: {coverageFactor}, AddonsCost: {addonsCost}";
+            breakdown = $"Base({vehicleValue} * 0.02): {basePremium}, VehicleFactor: {vehicleFactor}, AgeFactor: {ageFactor}";
             return premium;
         }
     }
